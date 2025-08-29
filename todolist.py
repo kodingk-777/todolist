@@ -1,11 +1,30 @@
-to_do_list = []
+# todo_loop_minimal.py
 
-item = input("Add to-do: ")
-to_do_list.append(item)
+todos = []
 
-print(to_do_list)
+while True:
+    print("\nMenu: add / list / remove / quit")
+    cmd = input("> ")
 
-remove_item = input("Remove a to-do: ")
-to_do_list.remove(remove_item)
-
-print("Updated To Do List: ", to_do_list)
+    if cmd == "add":
+        item = input("Add to-do: ")
+        if item:                 # ignore empty Enter
+            todos.append(item)
+            print("Added.")
+        else:
+            print("Nothing added.")
+    elif cmd == "list":
+        print("To Do List:", todos)
+    elif cmd == "remove":
+        name = input("Remove which exact item? ")
+        # remove will error if not found; that's okay for now
+        try:
+            todos.remove(name)
+            print("Removed.")
+        except ValueError:
+            print("That item isn't on the list.")
+    elif cmd == "quit":
+        print("Final list:", todos)
+        break
+    else:
+        print("Unknown command.")
