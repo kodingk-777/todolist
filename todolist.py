@@ -1,5 +1,3 @@
-# todo_loop_minimal.py
-
 todos = []
 
 while True:
